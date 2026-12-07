@@ -23,9 +23,9 @@ end
 
 function SearchView:buildHeader()
     return {
-        { "frame", 38, 56, 1188, 90, 2, Theme.BLACK, 45 },
-        { "image", 66, 79, Theme.res("icon_search.png"), 42, 42 },
-        T(122, 86, (self.tags and self.tags[1]) or "搜索", Theme.BOLD, 29, Theme.HINT_GRAY, 1050),
+        { "frame", 32, 48, 1008, 76, 2, Theme.BLACK, 38 },
+        { "image", 56, 67, Theme.res("icon_search.png"), 36, 36 },
+        T(104, 73, (self.tags and self.tags[1]) or "搜索", Theme.BOLD, 25, Theme.HINT_GRAY, 890),
     }
 end
 
@@ -33,12 +33,12 @@ end
 function SearchView:buildContent()
     local ops = {}
     self.chips = {}
-    local x, y = 38, 20
+    local x, y = 32, 17
     for _, tag in ipairs(self.tags or {}) do
-        local w = Canvas.textWidth(tag, Theme.BOLD, 24) + 48
-        if x + w > 1226 then x, y = 38, y + 80 end
-        table.insert(ops, { "frame", x, y, w, 58, 2, Theme.BLACK, 29 })
-        table.insert(ops, T(x + w / 2, y + 16, tag, Theme.BOLD, 24, nil, nil, "center"))
+        local w = Canvas.textWidth(tag, Theme.BOLD, 24) + 41
+        if x + w > 1040 then x, y = 32, y + 69 end
+        table.insert(ops, { "frame", x, y, w, 50, 2, Theme.BLACK, 25 })
+        table.insert(ops, T(x + w / 2, y + 14, tag, Theme.BOLD, 24, nil, nil, "center"))
         self.chips[#self.chips + 1] = { x = x, y = y, w = w, tag = tag }
         x = x + w + 18
     end
@@ -69,12 +69,12 @@ function SearchView:askKeyword()
 end
 
 function SearchView:onTapHeader(pos)
-    if pos.y >= 56 and pos.y <= 146 then self:askKeyword() end
+    if pos.y >= 48 and pos.y <= 124 then self:askKeyword() end
 end
 
 function SearchView:onTapContent(x, y)
     for _, c in ipairs(self.chips or {}) do
-        if x >= c.x and x < c.x + c.w and y >= c.y and y < c.y + 58 then
+        if x >= c.x and x < c.x + c.w and y >= c.y and y < c.y + 50 then
             if self.on_search then self.on_search(c.tag) end
             return
         end

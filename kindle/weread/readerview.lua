@@ -167,27 +167,27 @@ end
 -- 购买面板（ref/official/50-paid-chapter.png，坐标整体 +60 贴近屏幕底部）：
 -- "本书为付费会员卡可读"，黑色"会员卡 19元/月 / 你正在使用体验卡 · 付费后即可阅读"，
 -- 灰框"购买本章 0.16书币"，"自动购买后续章节"
-local BUY = { member_y = 1381, member_h = 94, chapter_y = 1505, chapter_h = 89, auto_y = 1617 }
+local BUY = { member_y = 1190, member_h = 81, chapter_y = 1298, chapter_h = 77, auto_y = 1394 }
 
 function ReaderView:buildBuyPanel(ops)
     local card = self.card or {}
     local hint = (card.mcardHint or "付费会员卡 19元/月"):gsub("^付费", "")
     local trial = (card.payingRemainTime or 0) == 0 and (card.remainTime or 0) > 0
-    table.insert(ops, T(632, 1315, "本书为付费会员卡可读", Theme.REGULAR, 30, nil, nil, "center"))
-    table.insert(ops, { "rect", 45, BUY.member_y, 1174, BUY.member_h, Theme.BLACK })
-    table.insert(ops, T(632, BUY.member_y + 19, hint, Theme.BOLD, 28, Theme.WHITE, nil, "center"))
-    table.insert(ops, T(632, BUY.member_y + 57, trial and "你正在使用体验卡 · 付费后即可阅读" or "开通后即可阅读本书",
-        Theme.BOLD, 21, Theme.WHITE, nil, "center"))
-    table.insert(ops, { "frame", 45, BUY.chapter_y, 1174, BUY.chapter_h, 3, Theme.LINE_GRAY, 22 })
-    table.insert(ops, T(632, BUY.chapter_y + 30, string.format("购买本章 %s书币", tostring(self.locked.price or "")),
-        Theme.BOLD, 28, nil, nil, "center"))
+    table.insert(ops, T(536, 1134, "本书为付费会员卡可读", Theme.REGULAR, 26, nil, nil, "center"))
+    table.insert(ops, { "rect", 38, BUY.member_y, 995, BUY.member_h, Theme.BLACK })
+    table.insert(ops, T(536, BUY.member_y + 16, hint, Theme.BOLD, 24, Theme.WHITE, nil, "center"))
+    table.insert(ops, T(536, BUY.member_y + 49, trial and "你正在使用体验卡 · 付费后即可阅读" or "开通后即可阅读本书",
+        Theme.BOLD, 18, Theme.WHITE, nil, "center"))
+    table.insert(ops, { "frame", 38, BUY.chapter_y, 995, BUY.chapter_h, 3, Theme.LINE_GRAY, 19 })
+    table.insert(ops, T(536, BUY.chapter_y + 26, string.format("购买本章 %s书币", tostring(self.locked.price or "")),
+        Theme.BOLD, 24, nil, nil, "center"))
     local auto = G_reader_settings:isTrue("weread_autobuy_" .. self.book.bookId)
     if auto then
-        table.insert(ops, { "rect", 520, BUY.auto_y + 4, 24, 24, Theme.BLACK })
+        table.insert(ops, { "rect", 441, BUY.auto_y + 3, 20, 20, Theme.BLACK })
     else
-        table.insert(ops, { "frame", 520, BUY.auto_y + 4, 24, 24, 3, Theme.BLACK, 12 })
+        table.insert(ops, { "frame", 441, BUY.auto_y + 3, 20, 20, 3, Theme.BLACK, 10 })
     end
-    table.insert(ops, T(556, BUY.auto_y + 5, "自动购买后续章节", Theme.BOLD, 23))
+    table.insert(ops, T(472, BUY.auto_y + 4, "自动购买后续章节", Theme.BOLD, 20))
 end
 
 function ReaderView:onBuyPanelTap(pos)
@@ -273,32 +273,32 @@ function ReaderView:buildProgressPanel(ops)
     local time_text = secs >= 3600 and string.format("%d小时%d分钟", math.floor(secs / 3600), math.floor(secs % 3600 / 60))
         or string.format("%d分钟", math.floor(secs / 60))
     local cols = {
-        { cx = 210, big = string.format("%d%%", pct), small = remain },
-        { cx = 632, big = time_text, small = "阅读时长" },
-        { cx = 1054, big = string.format("%d条", self.notes_count or 0), small = "笔记" },
+        { cx = 178, big = string.format("%d%%", pct), small = remain },
+        { cx = 536, big = time_text, small = "阅读时长" },
+        { cx = 894, big = string.format("%d条", self.notes_count or 0), small = "笔记" },
     }
     for _, c in ipairs(cols) do
-        table.insert(ops, T(c.cx, panelY(1166), c.big, Theme.BOLD, 40, nil, nil, "center"))
-        table.insert(ops, T(c.cx, panelY(1226), c.small, Theme.REGULAR, 24, nil, nil, "center"))
+        table.insert(ops, T(c.cx, panelY(1005), c.big, Theme.BOLD, 34, nil, nil, "center"))
+        table.insert(ops, T(c.cx, panelY(1058), c.small, Theme.REGULAR, 21, nil, nil, "center"))
     end
-    table.insert(ops, { "vline", 420, panelY(1168), 75, 2, Theme.LINE_GRAY })
-    table.insert(ops, { "vline", 842, panelY(1168), 75, 2, Theme.LINE_GRAY })
+    table.insert(ops, { "vline", 356, panelY(1008), 65, 2, Theme.LINE_GRAY })
+    table.insert(ops, { "vline", 714, panelY(1008), 65, 2, Theme.LINE_GRAY })
     -- 进度条：点哪儿跳到全书的哪儿
-    local bar = { x = 45, y = panelY(1297), w = 1174, h = 64 }
+    local bar = { x = 38, y = panelY(1118), w = 995, h = 55 }
     self.progress_bar = bar
-    local knob_x = bar.x + 32 + math.floor((bar.w - 64) * pct / 100)
-    table.insert(ops, { "frame", bar.x, bar.y, bar.w, bar.h, 2, Theme.BLACK, 32 })
-    table.insert(ops, { "rect", bar.x + 32, bar.y + 30, knob_x - bar.x - 32, 4, Theme.BLACK })
-    table.insert(ops, { "rect", knob_x - 22, bar.y + 10, 44, 44, Theme.WHITE })
-    table.insert(ops, { "frame", knob_x - 22, bar.y + 10, 44, 44, 3, Theme.BLACK, 22 })
+    local knob_x = bar.x + 27 + math.floor((bar.w - 54) * pct / 100)
+    table.insert(ops, { "frame", bar.x, bar.y, bar.w, bar.h, 2, Theme.BLACK, 27 })
+    table.insert(ops, { "rect", bar.x + 27, bar.y + 26, knob_x - bar.x - 27, 3, Theme.BLACK })
+    table.insert(ops, { "rect", knob_x - 19, bar.y + 8, 38, 38, Theme.WHITE })
+    table.insert(ops, { "frame", knob_x - 19, bar.y + 8, 38, 38, 3, Theme.BLACK, 19 })
     -- 自动翻页
-    local auto = { x = 45, y = panelY(1406), w = 1174, h = 64 }
+    local auto = { x = 38, y = panelY(1212), w = 995, h = 55 }
     self.auto_button = auto
     if self.auto_timer then
         table.insert(ops, { "rect", auto.x, auto.y, auto.w, auto.h, Theme.BLACK })
-        table.insert(ops, T(632, auto.y + 18, "关闭自动翻页", Theme.BOLD, 28, Theme.WHITE, nil, "center"))
+        table.insert(ops, T(536, auto.y + 15, "关闭自动翻页", Theme.BOLD, 24, Theme.WHITE, nil, "center"))
     else
-        table.insert(ops, { "frame", auto.x, auto.y, auto.w, auto.h, 2, Theme.BLACK, 32 })
+        table.insert(ops, { "frame", auto.x, auto.y, auto.w, auto.h, 2, Theme.BLACK, 27 })
         table.insert(ops, T(632, auto.y + 18, "开启自动翻页", Theme.BOLD, 28, nil, nil, "center"))
     end
 end
@@ -307,59 +307,57 @@ end
 local SLIDERS = {
     { key = "font_size", y = 843, levels = #Settings.FONT_SIZES_DP, left = "小", right = "大",
       label = function(v) return tostring(Settings.FONT_SIZES_DP[v]) end },
-    { key = "font_weight", y = 922, levels = #Settings.FONT_WEIGHTS, left = "细", right = "粗",
+    { key = "font_weight", y = 795, levels = #Settings.FONT_WEIGHTS, left = "细", right = "粗",
       label = function(v) return tostring(v - 1) end },
-    { key = "line_spacing", y = 1001, levels = #Settings.LINE_SPACINGS, left = "紧", right = "松",
+    { key = "line_spacing", y = 863, levels = #Settings.LINE_SPACINGS, left = "紧", right = "松",
       label = function() return "行距" end },
-    { key = "padding", y = 1080, levels = #Settings.PADDINGS, left = "小", right = "大",
+    { key = "padding", y = 931, levels = #Settings.PADDINGS, left = "小", right = "大",
       label = function() return "边距" end },
 }
-local FONT_GRID = { x = 38, y = 1234, w = 229, h = 75, dx = 240, dy = 86, cols = 5 }
+local FONT_GRID = { x = 32, y = 1064, w = 194, h = 65, dx = 203, dy = 74, cols = 5 }
 
 function ReaderView:buildFontPanel(ops)
-    local top = panelY(744)
+    local top = panelY(641)
     table.insert(ops, { "rect", 0, top, self.dimen.w, BottomBar.top() - top, Theme.WHITE })
     table.insert(ops, { "hline", 0, top, self.dimen.w, 2, Theme.LINE_GRAY })
-    table.insert(ops, T(38, panelY(779), "字体设置", Theme.BOLD, 30))
-    -- 右上角"首行顶格 / 首行缩进"：148×53 的圆角描边按钮，右边是箭头图标（官方截图实测）
-    table.insert(ops, { "frame", 1078, panelY(767), 148, 53, 2, Theme.BLACK, 26 })
-    table.insert(ops, T(1098, panelY(783), Settings.indentOn() and "首行缩进" or "首行顶格", Theme.BOLD, 23))
-    table.insert(ops, { "image", 1200, panelY(781), Theme.res("icon_general_arrow.svg"), 15, 22 })
+    table.insert(ops, T(32, panelY(671), "字体设置", Theme.BOLD, 26))
+    -- 右上角"首行顶格 / 首行缩进"：148×53 的圆角描边按钮，右边是箭头图标（按 1072 宽缩放）
+    table.insert(ops, { "frame", 914, panelY(660), 126, 46, 2, Theme.BLACK, 22 })
+    table.insert(ops, T(931, panelY(674), Settings.indentOn() and "首行缩进" or "首行顶格", Theme.BOLD, 20))
+    table.insert(ops, { "image", 1018, panelY(672), Theme.res("icon_general_arrow.svg"), 13, 19 })
     for _, s in ipairs(SLIDERS) do
         local y = panelY(s.y)
         local v = Settings.get(s.key)
-        -- 减号、加号按钮：60×60 圆框
-        -- 笔画 4px 粗、18px 长（官方截图实测）
-        table.insert(ops, { "frame", 38, y, 60, 60, 2, Theme.BLACK, 30 })
-        table.insert(ops, { "rect", 59, y + 28, 18, 4, Theme.BLACK })
-        table.insert(ops, { "frame", 1166, y, 60, 60, 2, Theme.BLACK, 30 })
-        table.insert(ops, { "rect", 1187, y + 28, 18, 4, Theme.BLACK })
-        table.insert(ops, { "rect", 1194, y + 19, 4, 18, Theme.BLACK })
-        -- 滑轨（官方截图实测）：和两边的按钮一样高的 60px 全圆角粗条，灰底、已填充的部分黑色，
-        -- 填充区里每个档位位置有一条 1px 的浅灰刻度线；滑块是和轨道同高 60px 的白色圆（2px 黑圈），里面写数字或"行距 / 边距"
-        local bx, bw = 113, 1038
-        local knob = bx + 30 + math.floor((bw - 60) * (v - 1) / (s.levels - 1))
+        -- 减号、加号按钮：60×60 圆框（按 1072 宽缩放→51×51）
+        table.insert(ops, { "frame", 32, y, 51, 51, 2, Theme.BLACK, 26 })
+        table.insert(ops, { "rect", 50, y + 24, 15, 3, Theme.BLACK })
+        table.insert(ops, { "frame", 989, y, 51, 51, 2, Theme.BLACK, 26 })
+        table.insert(ops, { "rect", 1007, y + 24, 15, 3, Theme.BLACK })
+        table.insert(ops, { "rect", 1013, y + 16, 3, 15, Theme.BLACK })
+        -- 滑轨（按 1072 宽缩放）
+        local bx, bw = 96, 880
+        local knob = bx + 26 + math.floor((bw - 51) * (v - 1) / (s.levels - 1))
         table.insert(ops, { "rrect", bx, y, bw, 60, Blitbuffer.Color8(187), 30 })
         -- 填充一直铺到滑块的右缘（藏在滑块下面）：滑块在最左边时填充是个 60 宽的圆头，方角不会露出来；
         -- 拉到最大时整条轨道全黑，滑块和轨道圆头之间差的那一个像素也不会漏出灰色
         table.insert(ops, { "rrect", bx, y, math.min(bw, math.max(knob - bx + 30, 60)), 60, Theme.BLACK, 30 })
         for k = 1, s.levels - 2 do
-            local tx = bx + 30 + math.floor((bw - 60) * k / (s.levels - 1))
-            if tx < knob - 30 then table.insert(ops, { "rect", tx, y, 1, 60, Blitbuffer.Color8(180) }) end
+            local tx = bx + 26 + math.floor((bw - 51) * k / (s.levels - 1))
+            if tx < knob - 26 then table.insert(ops, { "rect", tx, y, 1, 51, Blitbuffer.Color8(180) }) end
         end
-        table.insert(ops, T(bx + 22, y + 18, s.left, Theme.BOLD, 26, Theme.WHITE))
-        table.insert(ops, T(bx + bw - 22, y + 18, s.right, Theme.BOLD, 26, nil, nil, "right"))
-        -- 滑块和轨道一样高（直径 60），中心从 bx+30 走到 bx+bw-30，所以拉到两端时正好贴住轨道的两个圆头
-        table.insert(ops, { "rrect", knob - 30, y, 60, 60, Theme.BLACK, 30 })
-        table.insert(ops, { "rrect", knob - 28, y + 2, 56, 56, Theme.WHITE, 28 })
+        table.insert(ops, T(bx + 19, y + 15, s.left, Theme.BOLD, 22, Theme.WHITE))
+        table.insert(ops, T(bx + bw - 19, y + 15, s.right, Theme.BOLD, 22, nil, nil, "right"))
+        -- 滑块和轨道一样高（直径 51），中心从 bx+26 走到 bx+bw-26
+        table.insert(ops, { "rrect", knob - 26, y, 51, 51, Theme.BLACK, 26 })
+        table.insert(ops, { "rrect", knob - 24, y + 2, 47, 47, Theme.WHITE, 24 })
         -- 两个字的标签（行距、边距）比数字宽，缩小一点，别顶到圆圈的黑边
         local label = s.label(v)
-        local px = Canvas.textWidth(label, Theme.BOLD, 24) > 44 and 21 or 24
-        table.insert(ops, T(knob, y + (px == 24 and 18 or 20), label, Theme.BOLD, px, nil, nil, "center"))
+        local px = Canvas.textWidth(label, Theme.BOLD, 21) > 38 and 18 or 21
+        table.insert(ops, T(knob, y + (px == 21 and 15 or 17), label, Theme.BOLD, px, nil, nil, "center"))
         s.bar = { x = bx, w = bw, y = y }
     end
     local current = self:fontSelected()
-    table.insert(ops, T(38, panelY(1176), "当前选择 · " .. current.name, Theme.BOLD, 28))
+    table.insert(ops, T(32, panelY(1014), "当前选择 · " .. current.name, Theme.BOLD, 24))
     local entries = Fonts.entries()
     local more = #entries > FONT_GRID.cols * 3
     local count = more and FONT_GRID.cols * 3 - 1 or #entries

@@ -1,7 +1,7 @@
 -- 点热门划线弹出的书友想法（官方 ReaderReviewListPopup + PopupReviewItemView，
 -- 参照 ref/official/61-hot-underline-tap.png、62-hot-underline-p2.png）：
--- 浮在调淡的正文上；顶部是原文（最多两行）和“划线”按钮，下面一张张卡片：头像、名字、想法、点赞数、评论数；
--- 底部栏左边返回，右边“写想法”和翻页。整列一起翻页，翻到最后自动加载下一批。
+-- 浮在调淡的正文上；顶部是原文（最多两行）和"划线"按钮，下面一张张卡片：头像、名字、想法、点赞数、评论数；
+-- 底部栏左边返回，右边"写想法"和翻页。整列一起翻页，翻到最后自动加载下一批。
 local Blitbuffer = require("ffi/blitbuffer")
 local UIManager = require("ui/uimanager")
 
@@ -14,13 +14,13 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
--- 坐标取自 61-hot-underline-tap.xml（安卓模拟器和 Kindle 同为 1264×1680）
-local L, W = 257, 750              -- 卡片左边、宽
-local PAD = 37                      -- 卡片内边距
-local QUOTE = { y = 58, h = 155, split = 865 }
-local GAP = 20                      -- 卡片间距
-local CONTENT_PX, CONTENT_PITCH = 36, 51
-local WRITE_BTN = { x = 780, y = 1595, w = 191, h = 70 }
+-- 坐标取自 61-hot-underline-tap.xml，按 1072×1448 缩放
+local L, W = 218, 636              -- 卡片左边、宽
+local PAD = 32                      -- 卡片内边距
+local QUOTE = { y = 50, h = 134, split = 733 }
+local GAP = 17                      -- 卡片间距
+local CONTENT_PX, CONTENT_PITCH = 31, 44
+local WRITE_BTN = { x = 661, y = 1375, w = 162, h = 60 }
 local DIM = 0.87                    -- 正文调淡：黑字变成约 221 的浅灰
 local DIVIDER = Blitbuffer.Color8(229)
 
@@ -31,8 +31,8 @@ local UnderlineReviewsView = PagedView:extend{
     chapter_uid = nil,
     range = nil,
     quote = "",
-    on_highlight = nil,     -- function()：点了“划线”
-    on_write = nil,         -- function()：点了“写想法”
+    on_highlight = nil,     -- function()：点了"划线"
+    on_write = nil,         -- function()：点了"写想法"
     under = nil,            -- 下面的阅读页（重画时一起重画）
 }
 

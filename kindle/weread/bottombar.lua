@@ -9,9 +9,9 @@ local BottomBar = {}
 
 BottomBar.HEIGHT = 105
 local TABS = { "store", "shelf", "me" }
-local TAB_W = 165
-local ICON = 53
-local PAGING_X, PAGING_W, PAGING_SPLIT = 994, 270, 1129
+local TAB_W = 140
+local ICON = 45
+local PAGING_X, PAGING_W, PAGING_SPLIT = 842, 229, 957
 
 function BottomBar.top()
     return Screen:getHeight() - BottomBar.HEIGHT
@@ -26,15 +26,15 @@ function BottomBar.ops(tab, can_prev, can_next)
         { "hline", 0, y0, W, 2, Theme.LINE_GRAY },
     }
     if tab == "back" then
-        table.insert(ops, { "image", 44, y0 + 26, Theme.res("icon_toolbar_back.svg"), 53, 53 })
+        table.insert(ops, { "image", 37, y0 + 22, Theme.res("icon_toolbar_back.svg"), 45, 45 })
     elseif tab then
         for i, name in ipairs(TABS) do
             local file = Theme.res("tab_" .. name .. (name == tab and "_on" or "") .. ".png")
-            table.insert(ops, { "image", (i - 1) * TAB_W + 56, y0 + 27, file, ICON, ICON })
+            table.insert(ops, { "image", (i - 1) * TAB_W + 47, y0 + 23, file, ICON, ICON })
         end
     end
     local state = (can_prev and "1" or "0") .. (can_next and "1" or "0")
-    table.insert(ops, { "image", PAGING_X, y0 + 2, Theme.res("paging_" .. state .. ".png"), PAGING_W, 103 })
+    table.insert(ops, { "image", PAGING_X, y0 + 2, Theme.res("paging_" .. state .. ".png"), PAGING_W, 88 })
     return ops
 end
 
@@ -45,7 +45,7 @@ function BottomBar.hit(pos, tab)
     if pos.x >= PAGING_X then
         return pos.x < PAGING_SPLIT and "prev" or "next"
     end
-    if tab == "back" and pos.x < 141 then return "back" end
+    if tab == "back" and pos.x < 120 then return "back" end
     if tab and tab ~= "back" and pos.x < TAB_W * #TABS then
         return TABS[math.floor(pos.x / TAB_W) + 1]
     end

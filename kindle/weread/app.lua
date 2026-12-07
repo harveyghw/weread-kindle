@@ -17,7 +17,7 @@ local ShelfView = require("weread/shelfview")
 
 local App = {}
 
--- 断网重试期间显示“正在连接网络…”
+-- 断网重试期间显示"正在连接网络…"
 local function setupNetworkWait()
     local msg
     Direct.on_network_wait = function(waiting)

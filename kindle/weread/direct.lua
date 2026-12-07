@@ -275,7 +275,7 @@ end
 
 -- 书架，和官方墨水屏版一致：
 --   books 里是公开阅读的书；私密阅读的书只在 bookProgress 里有进度，信息要再用 /book/infos 查；
---   “文章收藏”在 mp 里，也算私密。按最近阅读时间排序（私密书没有 readUpdateTime，用进度的 updateTime）
+--   "文章收藏"在 mp 里，也算私密。按最近阅读时间排序（私密书没有 readUpdateTime，用进度的 updateTime）
 function Direct.shelf()
     local data, err, kind = Direct.api("GET", "/shelf/sync", { synckey = 0, lectureSynckey = 0 })
     if not data then return nil, err, kind end
@@ -429,7 +429,7 @@ end
 
 -- ---- 书城 ----
 
--- 猜你喜欢：/market/list 的 23 号栏目，max_idx 往后翻就是“换一批”
+-- 猜你喜欢：/market/list 的 23 号栏目，max_idx 往后翻就是"换一批"
 function Direct.guessYouLike(count, max_idx)
     local data, err = Direct.api("GET", "/market/list", { synckey = 0, type = 23, count = count or 6, maxIdx = max_idx or 0, rn = 1 })
     if not data then return nil, err end
@@ -498,7 +498,7 @@ function Direct.addToShelf(book_id)
 end
 
 -- ---- 笔记：划线、想法、热门划线 ----
--- range 是“起-止”，按字符计数，指向章节原始 XHTML 文件（换行是 \r\n），见 Book:noteIntervals
+-- range 是"起-止"，按字符计数，指向章节原始 XHTML 文件（换行是 \r\n），见 Book:noteIntervals
 
 -- 我在这本书里的划线（type 1）和书签（type 0），以及想法（/review/list listType=11 mine=1）
 function Direct.myNotes(book_id)

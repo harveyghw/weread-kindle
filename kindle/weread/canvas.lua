@@ -37,8 +37,8 @@ function Canvas:setOps(ops)
     self.cache = {}
 end
 
--- 超宽时截断，末尾画省略号。官方（安卓）的省略号是 Roboto 的“…”：贴着基线的三个小点，总宽约 17px，
--- 比汉字字体里的“...”（24px）窄，能多放一个字。这里截断后另外画三个点（见 paintOp），返回截断后的文字
+-- 超宽时截断，末尾画省略号。官方（安卓）的省略号是 Roboto 的"…"：贴着基线的三个小点，总宽约 17px，
+-- 比汉字字体里的"..."（24px）窄，能多放一个字。这里截断后另外画三个点（见 paintOp），返回截断后的文字
 local ELLIPSIS_W = 17
 local function truncate(text, face, max_width)
     local function width(t) return RenderText:sizeUtf8Text(0, math.huge, face, t, true, false).x end

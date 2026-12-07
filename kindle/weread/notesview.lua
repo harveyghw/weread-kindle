@@ -1,5 +1,5 @@
--- 笔记列表（阅读页底部“笔记”）：按章节列出我的划线和想法，点一条跳到原文。
--- 没有笔记时和官方一样提示“你可以在这里记录本书的想法、划线和书签”（ref/official/43-reader-notes.png）。
+-- 笔记列表（阅读页底部"笔记"）：按章节列出我的划线和想法，点一条跳到原文。
+-- 没有笔记时和官方一样提示"你可以在这里记录本书的想法、划线和书签"（ref/official/43-reader-notes.png）。
 local UIManager = require("ui/uimanager")
 
 local Canvas = require("weread/canvas")
@@ -17,8 +17,8 @@ local NotesView = PagedView:extend{
 
 function NotesView:buildHeader()
     return {
-        T(38, 66, "笔记", Theme.SERIF, 46),
-        { "hline", 0, 148, self.dimen.w, 2, Theme.LINE_GRAY },
+        T(32, 57, "笔记", Theme.SERIF, 39),
+        { "hline", 0, 127, self.dimen.w, 2, Theme.LINE_GRAY },
     }
 end
 
@@ -54,33 +54,33 @@ function NotesView:buildContent()
     self.rows = {}
     local groups = self:groups()
     if #groups == 0 then
-        table.insert(ops, { "frame", 300, 40, 664, 140, 2, Theme.LINE_GRAY, 16 })
-        table.insert(ops, T(632, 76, "你可以在这里记录本书的", Theme.REGULAR, 26, nil, nil, "center"))
-        table.insert(ops, T(632, 118, "想法、划线和书签", Theme.REGULAR, 26, nil, nil, "center"))
-        return { ops = ops, height = 300 }
+        table.insert(ops, { "frame", 254, 34, 563, 121, 2, Theme.LINE_GRAY, 14 })
+        table.insert(ops, T(536, 65, "你可以在这里记录本书的", Theme.REGULAR, 26, nil, nil, "center"))
+        table.insert(ops, T(536, 102, "想法、划线和书签", Theme.REGULAR, 26, nil, nil, "center"))
+        return { ops = ops, height = 259 }
     end
-    local y = 30
+    local y = 26
     for _, g in ipairs(groups) do
-        anchors[#anchors + 1] = y - 10
-        table.insert(ops, T(38, y, g.title or "", Theme.BOLD, 30, nil, 1188))
-        y = y + 70
+        anchors[#anchors + 1] = y - 9
+        table.insert(ops, T(32, y, g.title or "", Theme.BOLD, 30, nil, 1008))
+        y = y + 60
         for _, it in ipairs(g.items) do
             local top = y
             if it.kind == "mark" then
-                table.insert(ops, { "rect", 38, y, 4, 120, Theme.LINE_GRAY })
-                table.insert(ops, (Canvas.textBox(60, y - 6, 1166, it.text or "", Theme.REGULAR, 28, nil, 3)))
-                y = y + 150
+                table.insert(ops, { "rect", 32, y, 4, 103, Theme.LINE_GRAY })
+                table.insert(ops, (Canvas.textBox(51, y - 5, 988, it.text or "", Theme.REGULAR, 28, nil, 3)))
+                y = y + 129
             else
-                table.insert(ops, (Canvas.textBox(38, y - 6, 1188, it.text or "", Theme.BOLD, 28, nil, 3)))
-                table.insert(ops, T(38, y + 140, it.sub or "", Theme.REGULAR, 24, Theme.HINT_GRAY, 1188))
-                y = y + 200
+                table.insert(ops, (Canvas.textBox(32, y - 5, 1008, it.text or "", Theme.BOLD, 28, nil, 3)))
+                table.insert(ops, T(32, y + 121, it.sub or "", Theme.REGULAR, 24, Theme.HINT_GRAY, 1008))
+                y = y + 172
             end
-            table.insert(ops, { "hline", 38, y - 20, 1188, 1, Theme.LINE_GRAY })
-            self.rows[#self.rows + 1] = { y0 = top - 10, y1 = y - 20, index = g.index, range = it.range }
+            table.insert(ops, { "hline", 32, y - 17, 1008, 1, Theme.LINE_GRAY })
+            self.rows[#self.rows + 1] = { y0 = top - 9, y1 = y - 17, index = g.index, range = it.range }
         end
-        y = y + 30
+        y = y + 26
     end
-    return { ops = ops, height = y + 40, anchors = anchors }
+    return { ops = ops, height = y + 34, anchors = anchors }
 end
 
 function NotesView:onTapContent(x, y)

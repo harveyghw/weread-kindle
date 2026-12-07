@@ -1,4 +1,4 @@
--- 书单页：榜单“查看全部”和搜索结果共用。顶部标题，下面一行一本（封面 + 书名 + 作者 + 推荐值），
+-- 书单页：榜单"查看全部"和搜索结果共用。顶部标题，下面一行一本（封面 + 书名 + 作者 + 推荐值），
 -- 翻到最后一页附近时自动加载下一批。
 local UIManager = require("ui/uimanager")
 
@@ -9,8 +9,8 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
-local ROW_H = 250
-local FIRST = 30
+local ROW_H = 215
+local FIRST = 26
 
 local BookListView = PagedView:extend{
     tab = "back",
@@ -57,8 +57,8 @@ end
 
 function BookListView:buildHeader()
     return {
-        T(38, 66, self.title, Theme.SERIF, 46, nil, 1150),
-        { "hline", 0, 148, self.dimen.w, 2, Theme.LINE_GRAY },
+        T(32, 57, self.title, Theme.SERIF, 39, nil, 976),
+        { "hline", 0, 127, self.dimen.w, 2, Theme.LINE_GRAY },
     }
 end
 
@@ -66,17 +66,17 @@ function BookListView:buildContent()
     local ops, anchors = {}, {}
     self.rows = {}
     if self.message and #self.books == 0 then
-        table.insert(ops, T(632, 300, self.message, Theme.BOLD, 30, nil, nil, "center"))
-        return { ops = ops, height = 600 }
+        table.insert(ops, T(536, 259, self.message, Theme.BOLD, 30, nil, nil, "center"))
+        return { ops = ops, height = 520 }
     end
     for i, b in ipairs(self.books) do
         local y = FIRST + (i - 1) * ROW_H
-        anchors[#anchors + 1] = y - 20
-        Items.row(ops, b, 38, y, 1188, self.ranked and (b.rank or i) or nil)
-        table.insert(ops, { "hline", 38, y + 225, 1188, 1, Theme.LINE_GRAY })
+        anchors[#anchors + 1] = y - 17
+        Items.row(ops, b, 32, y, 1008, self.ranked and (b.rank or i) or nil)
+        table.insert(ops, { "hline", 32, y + 194, 1008, 1, Theme.LINE_GRAY })
         self.rows[#self.rows + 1] = { y = y, book = b }
     end
-    return { ops = ops, height = FIRST + #self.books * ROW_H + 40, anchors = anchors }
+    return { ops = ops, height = FIRST + #self.books * ROW_H + 34, anchors = anchors }
 end
 
 -- 翻到快到底时加载下一批

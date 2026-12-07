@@ -123,7 +123,7 @@ function F.entries()
     return list
 end
 
--- 官方 FontTypeSettingTable.generateFontTypeTagList：第一个标签“全部”，后面按分类（仓耳 / 方正 / 其他）排，分类里按序号排
+-- 官方 FontTypeSettingTable.generateFontTypeTagList：第一个标签"全部"，后面按分类（仓耳 / 方正 / 其他）排，分类里按序号排
 function F.tags()
     local entries = F.entries()
     local tags, by_tag = { { name = "全部", fonts = entries } }, {}

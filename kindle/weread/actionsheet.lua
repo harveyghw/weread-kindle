@@ -1,5 +1,5 @@
 -- 底部确认菜单（官方 ActionSheetKt：QMUIBottomSheet，e-ink 版贴着屏幕底边，上面一圈调淡的遮罩）：
--- 一行标题、一个操作项（“移 出”“开 启”“关 闭”）、一个“取 消”。点遮罩不会关闭（官方 setCanceledOnTouchOutside(false)）。
+-- 一行标题、一个操作项（"移 出""开 启""关 闭"）、一个"取 消"。点遮罩不会关闭（官方 setCanceledOnTouchOutside(false)）。
 local Device = require("device")
 local Geom = require("ui/geometry")
 local InputContainer = require("ui/widget/container/inputcontainer")

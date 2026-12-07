@@ -40,7 +40,7 @@ function Theme.face(weight, px)
     return Font:getFace(FONT_REL .. weight .. ".otf", (px - 0.5) / font_scale)
 end
 
--- 衬线标题字（“最近阅读”“猜你喜欢”、用户名等）：APK 里的思源宋体
+-- 衬线标题字（"最近阅读""猜你喜欢"、用户名等）：APK 里的思源宋体
 function Theme.serif(px)
     if not font_scale then font_scale = Screen:scaleBySize(10000) / 10000 end
     return Font:getFace("../../weread/fonts/SourceHanSerifCN-Medium.otf", (px - 0.5) / font_scale)
@@ -50,7 +50,7 @@ function Theme.res(name)
     return Config.appDir() .. "/weread/res/" .. name
 end
 
--- 思源黑体的汉字墨迹顶部约在基线以上 0.86em：用来把“墨迹顶部”坐标换成文字框坐标
+-- 思源黑体的汉字墨迹顶部约在基线以上 0.86em：用来把"墨迹顶部"坐标换成文字框坐标
 Theme.INK_ASCENT = 0.86
 
 return Theme

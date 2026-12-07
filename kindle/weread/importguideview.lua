@@ -1,5 +1,5 @@
--- 书架“导入”：和官方墨水屏版一样只是一页说明（官方 ImportGuideDialog），教你从手机 App 或电脑浏览器把书传过来。
--- 整屏白底，中间一个黑框圆角的内容区：“从手机中导入”+ 步骤 + 示意图，“从电脑中导入”+ 步骤 + 示意图，
+-- 书架"导入"：和官方墨水屏版一样只是一页说明（官方 ImportGuideDialog），教你从手机 App 或电脑浏览器把书传过来。
+-- 整屏白底，中间一个黑框圆角的内容区："从手机中导入"+ 步骤 + 示意图，"从电脑中导入"+ 步骤 + 示意图，
 -- 下面一个圆形的关闭按钮。尺寸取自源码（dp × 1.875）。
 local Device = require("device")
 local Geom = require("ui/geometry")
@@ -12,12 +12,12 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
--- 内容框：左右各 69dp、上 60dp、黑色 1dp 边、圆角 16dp、内边距 20dp
-local BOX = { x = 129, y = 112, w = 1006, h = 1324, r = 30 }
-local PAD = 38
-local CLOSE = { size = 105, bottom = 79 }
+-- 内容框：左右各 69dp、上 60dp、黑色 1dp 边、圆角 16dp、内边距 20dp（按 1072×1448 缩放）
+local BOX = { x = 109, y = 97, w = 854, h = 1141, r = 26 }
+local PAD = 32
+local CLOSE = { size = 89, bottom = 68 }
 local TITLE_PX, TEXT_PX = 36, 26
-local PIC_W, PIC_H = 926, 453
+local PIC_W, PIC_H = 785, 390
 
 local ImportGuideView = InputContainer:extend{ on_close = nil }
 

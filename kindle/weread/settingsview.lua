@@ -13,7 +13,7 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
-local ROW_TOP, ROW_H = 105, 165
+local ROW_TOP, ROW_H = 90, 142
 
 local SettingsView = PagedView:extend{
     tab = "back",
@@ -63,7 +63,7 @@ end
 
 -- 开关：88×44 的胶囊，开是黑底白点在右，关是白底黑框圆点在左
 local function toggleOps(ops, on, y)
-    local x = 1138
+    local x = 964
     if on then
         table.insert(ops, { "rect", x, y, 88, 44, Theme.BLACK })
         table.insert(ops, { "rect", x + 50, y + 6, 32, 32, Theme.WHITE })
@@ -74,17 +74,17 @@ local function toggleOps(ops, on, y)
 end
 
 function SettingsView:buildContent()
-    local ops = { T(632, 33, "设置", Theme.BOLD, 34, nil, nil, "center") }
+    local ops = { T(536, 28, "设置", Theme.BOLD, 29, nil, nil, "center") }
     for i, r in ipairs(self:rows()) do
         local y = ROW_TOP + (i - 1) * ROW_H
-        table.insert(ops, T(38, y + 24, r.title, Theme.BOLD, 32))
-        table.insert(ops, T(38, y + 78, r.sub, Theme.REGULAR, 25, nil, 1060))
+        table.insert(ops, T(32, y + 21, r.title, Theme.BOLD, 27))
+        table.insert(ops, T(32, y + 67, r.sub, Theme.REGULAR, 21, nil, 898))
         if r.toggle then
-            toggleOps(ops, self:isOn(r), y + 50)
+            toggleOps(ops, self:isOn(r), y + 43)
         else
-            table.insert(ops, { "image", 1198, y + 62, Theme.res("me_chevron.png"), 32, 38 })
+            table.insert(ops, { "image", 1016, y + 53, Theme.res("me_chevron.png"), 27, 32 })
         end
-        table.insert(ops, { "hline", 38, y + ROW_H - 2, 1188, 2, Theme.LINE_GRAY })
+        table.insert(ops, { "hline", 32, y + ROW_H - 2, 1008, 2, Theme.LINE_GRAY })
     end
     return { ops = ops, height = ROW_TOP + 8 * ROW_H + 40, anchors = { ROW_TOP, ROW_TOP + ROW_H } }
 end
@@ -126,7 +126,7 @@ function SettingsView:onTapContent(x, y)
             end,
         })
     elseif r.id == "font" then
-        UIManager:show(InfoMessage:new{ text = "在阅读页的“字体”面板里调整字号", timeout = 2 })
+        UIManager:show(InfoMessage:new{ text = "在阅读页的『字体』面板里调整字号", timeout = 2 })
     elseif r.id == "logout" then
         UIManager:show(ConfirmBox:new{
             text = "退出登录？",

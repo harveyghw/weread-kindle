@@ -1,4 +1,4 @@
--- 通用文字列表页（书评、热门划线等）：标题 + 每条“作者/标题、正文（最多若干行）、附注”，
+-- 通用文字列表页（书评、热门划线等）：标题 + 每条"作者/标题、正文（最多若干行）、附注"，
 -- 翻到最后自动加载下一批。fetch(offset) → items, has_more；item = { head, body, meta, on_tap }
 local UIManager = require("ui/uimanager")
 
@@ -33,8 +33,8 @@ end
 
 function TextListView:buildHeader()
     return {
-        T(38, 66, self.title, Theme.SERIF, 44, nil, 1150),
-        { "hline", 0, 148, self.dimen.w, 2, Theme.LINE_GRAY },
+        T(32, 57, self.title, Theme.SERIF, 38, nil, 976),
+        { "hline", 0, 127, self.dimen.w, 2, Theme.LINE_GRAY },
     }
 end
 
@@ -47,21 +47,21 @@ function TextListView:buildContent()
         local top = y
         anchors[#anchors + 1] = y - 20
         if it.head then
-            table.insert(ops, T(38, y, it.head, Theme.BOLD, 26, nil, 1000))
+            table.insert(ops, T(32, y, it.head, Theme.BOLD, 26, nil, 848))
             y = y + 46
         end
-        table.insert(ops, (Canvas.textBox(38, y - 6, 1188, it.body or "", Theme.REGULAR, 28, nil, self.body_lines)))
+        table.insert(ops, (Canvas.textBox(32, y - 6, 1008, it.body or "", Theme.REGULAR, 28, nil, self.body_lines)))
         y = y + body_h + 10
         if it.meta then
-            table.insert(ops, T(38, y, it.meta, Theme.REGULAR, 22, Theme.HINT_GRAY))
+            table.insert(ops, T(32, y, it.meta, Theme.REGULAR, 22, Theme.HINT_GRAY))
             y = y + 40
         end
         y = y + 20
-        table.insert(ops, { "hline", 38, y - 18, 1188, 1, Theme.LINE_GRAY })
+        table.insert(ops, { "hline", 32, y - 18, 1008, 1, Theme.LINE_GRAY })
         self.rows[#self.rows + 1] = { y0 = top - 10, y1 = y - 18, item = it }
     end
     if #self.items == 0 then
-        table.insert(ops, T(632, 200, self.loading and "正在加载…" or "暂无内容", Theme.BOLD, 28, nil, nil, "center"))
+        table.insert(ops, T(536, 172, self.loading and "正在加载…" or "暂无内容", Theme.BOLD, 28, nil, nil, "center"))
     end
     return { ops = ops, height = y + 40, anchors = anchors }
 end

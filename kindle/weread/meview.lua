@@ -1,4 +1,4 @@
--- “我”，按官方墨水屏版（ref/official/30-me.png）：衬线大字的用户名，累计阅读 / 本周阅读，
+-- "我"，按官方墨水屏版（ref/official/30-me.png）：衬线大字的用户名，累计阅读 / 本周阅读，
 -- 下面五行：账户、微信文章、微信读书阅读器、设置、版本更新，每行左边圆形图标、右边箭头。
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
@@ -10,7 +10,7 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
-local ROW_TOP, ROW_H = 260, 180     -- 内容坐标：第一行顶部（官方屏幕 y=305）、行高
+local ROW_TOP, ROW_H = 224, 155     -- 内容坐标：第一行顶部、行高（按 1072×1448 缩放）
 
 local MeView = PagedView:extend{
     tab = "me",
@@ -33,7 +33,7 @@ local function hm(secs)
     return math.floor(secs / 3600), math.floor(secs % 3600 / 60)
 end
 
--- 一行里大小字混排（“累计阅读 48 小时 11 分钟”），按基线对齐
+-- 一行里大小字混排（"累计阅读 48 小时 11 分钟"），按基线对齐
 local function mixed(ops, x, baseline, segs)
     for _, s in ipairs(segs) do
         local text, weight, px = s[1], s[2], s[3]
@@ -66,24 +66,24 @@ end
 function MeView:buildContent()
     local ops = {}
     local p = self.profile or {}
-    table.insert(ops, T(38, 47, p.name or "", Theme.SERIF, 60, nil, 1188))
+    table.insert(ops, T(32, 40, p.name or "", Theme.SERIF, 60, nil, 1008))
     local th, tm = hm(p.totalReadingTime)
-    mixed(ops, 38, 160, {
+    mixed(ops, 32, 138, {
         { "累计阅读 ", Theme.BOLD, 28 }, { tostring(th), Theme.BOLD, 46 }, { " 小时 ", Theme.BOLD, 28 },
         { tostring(tm), Theme.BOLD, 46 }, { " 分钟", Theme.BOLD, 28 },
     })
     local wh, wm = hm(p.rankWeek == 1 and p.currentReadingTime or 0)
-    table.insert(ops, T(38, 183, string.format("本周阅读 %d 小时 %d 分钟", wh, wm), Theme.REGULAR, 28))
-    table.insert(ops, { "hline", 38, ROW_TOP - 2, 1188, 2, Theme.LINE_GRAY })
+    table.insert(ops, T(32, 158, string.format("本周阅读 %d 小时 %d 分钟", wh, wm), Theme.REGULAR, 28))
+    table.insert(ops, { "hline", 32, ROW_TOP - 2, 1008, 2, Theme.LINE_GRAY })
     for i, r in ipairs(self:rows()) do
         local y = ROW_TOP + (i - 1) * ROW_H
-        table.insert(ops, { "image", 37, y + 57, Theme.res(r.icon), 70, 70 })
-        table.insert(ops, T(137, y + 54, r.title, Theme.BOLD, 32))
-        table.insert(ops, T(137, y + 105, r.sub, Theme.REGULAR, 25, nil, 1040))
-        table.insert(ops, { "image", 1198, y + 73, Theme.res("me_chevron.png"), 32, 38 })
-        table.insert(ops, { "hline", 38, y + ROW_H - 2, 1188, 2, Theme.LINE_GRAY })
+        table.insert(ops, { "image", 31, y + 49, Theme.res(r.icon), 59, 59 })
+        table.insert(ops, T(116, y + 47, r.title, Theme.BOLD, 32))
+        table.insert(ops, T(116, y + 90, r.sub, Theme.REGULAR, 25, nil, 882))
+        table.insert(ops, { "image", 1016, y + 63, Theme.res("me_chevron.png"), 27, 33 })
+        table.insert(ops, { "hline", 32, y + ROW_H - 2, 1008, 2, Theme.LINE_GRAY })
     end
-    return { ops = ops, height = ROW_TOP + 5 * ROW_H + 40 }
+    return { ops = ops, height = ROW_TOP + 5 * ROW_H + 34 }
 end
 
 function MeView:onTapContent(x, y)

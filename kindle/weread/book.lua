@@ -229,7 +229,7 @@ function Book:downloadTxtChapter(ch)
 end
 
 -- 没买的付费章节：用服务端给的试读（info.summary）做一个试读版 EPUB。放在另一个文件名下，
--- 不算“已下载”，在手机上买了之后再打开会重新下载完整内容。
+-- 不算"已下载"，在手机上买了之后再打开会重新下载完整内容。
 -- 返回 epub 路径, nil, "locked", 锁定信息
 function Book:buildPreview(ch, info)
     local paras = { "<h1>" .. htmlEscape(ch.title or "") .. "</h1>" }
@@ -339,7 +339,7 @@ function Book:allCached()
 end
 
 -- ---- 页码估算 ----
--- 官方目录里的页码是整本排版后得出的；这里只排了读过的章节，用“每页字数”估算其余章节
+-- 官方目录里的页码是整本排版后得出的；这里只排了读过的章节，用"每页字数"估算其余章节
 
 -- 记下某章在当前排版下的页数，用来估算每页字数
 function Book:notePageCount(i, pages)
@@ -443,7 +443,7 @@ function Book:removeBookmark(i)
 end
 
 -- ---- 笔记：划线、想法、热门划线 ----
--- 服务端的 range 是“起-止”，按字符（不是字节）计数，指向章节原始 XHTML 文件（含标签，换行是 \r\n）。
+-- 服务端的 range 是"起-止"，按字符（不是字节）计数，指向章节原始 XHTML 文件（含标签，换行是 \r\n）。
 -- 显示：用区间里的文字在排好版的文档里搜出位置，由阅读页叠画（热门划线虚线、自己的划线灰底），不改章节内容。
 -- 新建：拿选中的文字回到原始 XHTML 里找位置，换算成 range。
 

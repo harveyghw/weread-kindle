@@ -1,4 +1,4 @@
--- 书城、榜单、搜索里通用的“书”绘制：封面（带官方的边缘压暗描边）、横排的书条目。
+-- 书城、榜单、搜索里通用的"书"绘制：封面（带官方的边缘压暗描边）、横排的书条目。
 local Canvas = require("weread/canvas")
 local Direct = require("weread/direct")
 local Theme = require("weread/theme")
@@ -23,17 +23,17 @@ function Items.ratingText(book)
     return s
 end
 
--- 横排条目：左封面 143×205，右边书名 / 作者 / 附加信息。官方“猜你喜欢”和榜单就是这种两列排版
+-- 横排条目：左封面 121×177，右边书名 / 作者 / 附加信息。官方"猜你喜欢"和榜单就是这种两列排版
 -- 返回条目高度。rank 不为空时书名前加排名
 function Items.row(ops, book, x, y, width, rank)
-    local cw, ch = 143, 205
+    local cw, ch = 121, 177
     Items.cover(ops, book, x, y, cw, ch)
-    local tx, tw = x + cw + 26, width - cw - 26
+    local tx, tw = x + cw + 22, width - cw - 22
     local title = (rank and (rank .. "  ") or "") .. (book.title or "")
-    table.insert(ops, T(tx, y + 54, title, Theme.BOLD, 32, nil, tw))
-    table.insert(ops, T(tx, y + 110, book.author or "", Theme.BOLD, 25, nil, tw))
+    table.insert(ops, T(tx, y + 46, title, Theme.BOLD, 28, nil, tw))
+    table.insert(ops, T(tx, y + 95, book.author or "", Theme.BOLD, 22, nil, tw))
     local extra = Items.ratingText(book)
-    if extra then table.insert(ops, T(tx, y + 158, extra, Theme.REGULAR, 21, nil, tw)) end
+    if extra then table.insert(ops, T(tx, y + 136, extra, Theme.REGULAR, 18, nil, tw)) end
     return ch
 end
 

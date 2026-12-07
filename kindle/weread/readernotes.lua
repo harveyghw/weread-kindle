@@ -1,6 +1,6 @@
 -- 阅读页里的笔记交互，混入 ReaderView：
---   长按选中一个词，按住拖动扩大选区，松手后弹出“划线 / 写想法 / 取消”；
---   点划线：自己的可以删除、写想法；想法显示内容、可删除；热门划线弹出“N 人划线”和书友在这句话上的想法。
+--   长按选中一个词，按住拖动扩大选区，松手后弹出"划线 / 写想法 / 取消"；
+--   点划线：自己的可以删除、写想法；想法显示内容、可删除；热门划线弹出"N 人划线"和书友在这句话上的想法。
 -- 划线位置（range）由 Book:findRange 从选中的文字反查；显示时由 computeMarks / markOps 在正文上叠画。
 local ButtonDialog = require("ui/widget/buttondialog")
 local Device = require("device")
@@ -91,7 +91,7 @@ function Notes:clearSelection()
 end
 
 -- 选区上的快捷菜单（官方 QuickActionPopup，quick_action_popup_horizontal.xml）：圆角气泡，
--- 五个按钮“划线 / 查询 / 写想法 / 复制 / 听当前”；选的是自己已有的划线时第一个是“删除划线”。
+-- 五个按钮"划线 / 查询 / 写想法 / 复制 / 听当前"；选的是自己已有的划线时第一个是"删除划线"。
 -- 气泡在选区上方，小三角对着选区中间；上方放不下就放到下方，三角朝上
 local QM = { w = 581, h = 135, item = 113, pad = 8, icon = 40, arrow = 15, margin = 30 }
 
@@ -273,7 +273,7 @@ function Notes:handleNoteTap(pos)
         }
         UIManager:show(dialog)
     else
-        -- 自己的划线：选中它并弹出快捷菜单，第一个按钮是“删除划线”（ref/official/79-own-highlight-menu.png）
+        -- 自己的划线：选中它并弹出快捷菜单，第一个按钮是"删除划线"（ref/official/79-own-highlight-menu.png）
         for _, r in ipairs(self.mark_ranges or {}) do
             if r[4] == note then
                 self.sel = { pos0 = r[1], pos1 = r[2], text = note.markText }

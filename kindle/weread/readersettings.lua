@@ -70,7 +70,7 @@ function S.apply(doc, dimen, top, bottom)
     -- 官方字重 0~3（默认 0.5）对应 crengine 基础字重 375~525
     doc:setFontBaseWeight((S.FONT_WEIGHTS[S.get("font_weight")] - 0.5) / 2)
     doc:setInterlineSpacePercent(S.LINE_SPACINGS[S.get("line_spacing")])
-    -- 首行缩进和段间距（官方 CSSCursor.initPrefixForRawText）：缩进开 → 缩进 2em，“段间距”开则段后空 0.5em、关则不空；
+    -- 首行缩进和段间距（官方 CSSCursor.initPrefixForRawText）：缩进开 → 缩进 2em，"段间距"开则段后空 0.5em、关则不空；
     -- 缩进关 → 不缩进，段后固定空 1em
     if S.indentOn() then
         doc:setStyleSheet("", "p { text-indent: 2em !important; "

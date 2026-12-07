@@ -4,7 +4,7 @@ local UIManager = require("ui/uimanager")
 
 local Quit = {}
 
--- 起点离顶边多近算“从顶边下滑”
+-- 起点离顶边多近算"从顶边下滑"
 Quit.EDGE = 120
 
 function Quit.confirm()

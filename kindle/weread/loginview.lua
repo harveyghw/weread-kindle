@@ -1,6 +1,6 @@
 -- 登录页，和官方墨水屏版一致（ref/official/01-login.png、02-login-qr.png）：
--- logo，“使用微信扫描二维码登录”，灰色占位二维码上一个“获取二维码”按钮，底下“已阅读并同意 用户协议 & 隐私政策”。
--- 勾选同意后点按钮才拉二维码；扫码后标题换成“扫描成功，请在手机上确认登录”；过期显示“二维码已过期 / 重新加载”。
+-- logo，"使用微信扫描二维码登录"，灰色占位二维码上一个"获取二维码"按钮，底下"已阅读并同意 用户协议 & 隐私政策"。
+-- 勾选同意后点按钮才拉二维码；扫码后标题换成"扫描成功，请在手机上确认登录"；过期显示"二维码已过期 / 重新加载"。
 local Device = require("device")
 local Geom = require("ui/geometry")
 local ImageWidget = require("ui/widget/imagewidget")
@@ -18,9 +18,10 @@ local Theme = require("weread/theme")
 local T = Canvas.text
 
 local QR_FILE = "/tmp/weread_login_qr.png"
-local QR_X, QR_Y, QR_SIZE = 408, 652, 448
-local BUTTON = { x = 504, y = 839, w = 256, h = 75 }
-local AGREE = { x = 424, y = 1200, w = 416, h = 44 }
+-- 坐标按 1072×1448 缩放（原 1264×1680），居中 x 用 536（1072/2）
+local QR_X, QR_Y, QR_SIZE = 346, 561, 386
+local BUTTON = { x = 428, y = 723, w = 216, h = 65 }
+local AGREE = { x = 360, y = 1034, w = 352, h = 38 }
 
 local LoginView = InputContainer:extend{
     on_done = nil,
@@ -30,7 +31,7 @@ function LoginView:init()
     self.dimen = Geom:new{ x = 0, y = 0, w = Screen:getWidth(), h = Screen:getHeight() }
     self.covers_fullscreen = true
     self.agreed = false
-    -- idle：等用户点“获取二维码”；loading；qr；scanned；retry（过期或失败，按钮变“重新加载”）
+    -- idle：等用户点"获取二维码"；loading；qr；scanned；retry（过期或失败，按钮变"重新加载"）
     self.state = "idle"
     self.title = "使用微信扫描二维码登录"
     self.qr = nil
@@ -57,8 +58,8 @@ end
 function LoginView:render()
     local ops = {
         { "rect", 0, 0, self.dimen.w, self.dimen.h, Theme.WHITE },
-        { "image", 470, 405, Theme.res("login_logo.png"), 330, 85 },
-        T(632, 571, self.title, Theme.BOLD, 30, nil, nil, "center"),
+        { "image", 399, 349, Theme.res("login_logo.png"), 280, 73 },
+        T(536, 491, self.title, Theme.BOLD, 26, nil, nil, "center"),
     }
     if (self.state == "qr" or self.state == "scanned") and self.qr_widget then
         table.insert(ops, { "widget", QR_X, QR_Y, self.qr_widget })
@@ -68,7 +69,7 @@ function LoginView:render()
             local label = self.state == "retry" and "重新加载" or "获取二维码"
             table.insert(ops, { "rect", BUTTON.x, BUTTON.y, BUTTON.w, BUTTON.h, Theme.WHITE })
             table.insert(ops, { "frame", BUTTON.x, BUTTON.y, BUTTON.w, BUTTON.h, 2, Theme.BLACK, 16 })
-            table.insert(ops, T(632, 862, label, Theme.BOLD, 28, nil, nil, "center"))
+            table.insert(ops, T(536, 743, label, Theme.BOLD, 24, nil, nil, "center"))
         end
     end
     table.insert(ops, { "image", AGREE.x, AGREE.y, Theme.res(self.agreed and "login_agree_on.png" or "login_agree.png"), AGREE.w, AGREE.h })
