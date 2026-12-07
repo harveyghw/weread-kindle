@@ -201,20 +201,9 @@ function App:prepareSleepImage(book)
     end)
 end
 
--- 让 KOReader 的息屏流程显示这张图。App 里没有 ReaderUI / FileManager，原版 setup 会直接跳过
+-- 息屏：不接管，休眠走 Kindle 原生屏保（日历）。原版会 hook 显示书封面，这里禁用。
 function App.hookScreensaver()
-    local Screensaver = require("ui/screensaver")
-    local orig_setup = Screensaver.setup
-    Screensaver.setup = function(self, ...)
-        if not App.sleep_file then return orig_setup(self, ...) end
-        self.ui = true
-        self.show_message = false
-        self.overlay_message = nil
-        self.screensaver_type = "cover"
-        self.image = nil
-        self.image_file = App.sleep_file
-        self.screensaver_background = "white"
-    end
+    -- intentionally no-op: let Kindle's native screensaver (calendar) show on sleep
 end
 
 -- 新书介绍：封面信息页 → 简介页 → 正文（预览阅读器）。翻过简介页就进入正文，正文里返回回到封面信息页

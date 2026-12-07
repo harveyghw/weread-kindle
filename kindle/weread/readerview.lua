@@ -1,6 +1,6 @@
 -- 阅读页，按官方墨水屏版复刻（ref/official/40~45-reader-*.png）：
 --   正文全屏，左上角一个圆形返回图标；点屏幕中间呼出菜单。
---   菜单：顶部“书签 / 书评和想法 / 涂鸦 / 书架 / 下载”，底部“返回 | 目录 笔记 进度 字体 听书”。
+--   菜单：顶部"书签 / 书评和想法 / 涂鸦 / 书架 / 下载"，底部"返回 | 目录 笔记 进度 字体 听书"。
 --   进度、字体是底部栏上方弹出的面板；目录是全屏页（weread/tocview）。
 -- 每章是一个小 EPUB（weread/book），用 KOReader 的 crengine 在本机排版；翻到章末自动接下一章。
 local Blitbuffer = require("ffi/blitbuffer")
@@ -36,32 +36,33 @@ local PAGE_TOP, PAGE_BOTTOM = 110, 80
 local LOCKED_BOTTOM = 470
 -- 自动翻页间隔（秒）
 local AUTO_TURN_SECONDS = 30
--- 估算阅读速度（字/分钟），用于“约 N 小时后读完”
+-- 估算阅读速度（字/分钟），用于"约 N 小时后读完"
 local READ_SPEED = 500
 -- 在一页停留多少秒后把阅读位置上报给服务端
 local REPORT_DELAY = 10
 
 -- 顶部工具栏：图标左上角 x（53×53，y=64），官方 reader_top_actionbar 高 137
+-- 坐标按 Oasis 3（1264×1680）设计，这里缩放到 Paperwhite（1072×1448）
 local TOP_BAR_H = 137
 local TOP_ICONS = {
-    { id = "bookmark", x = 618 },
-    { id = "review", x = 756, icon = "icon_toolbar_show_idea.svg" },
-    { id = "graffiti", x = 894, icon = "icon_reader_note_graffiti.svg" },
-    { id = "shelf", x = 1032, icon = "icon_toolbar_bookshelf_added.svg" },
-    { id = "download", x = 1170 },
+    { id = "bookmark", x = 524 },
+    { id = "review", x = 641, icon = "icon_toolbar_show_idea.svg" },
+    { id = "graffiti", x = 758, icon = "icon_reader_note_graffiti.svg" },
+    { id = "shelf", x = 875, icon = "icon_toolbar_bookshelf_added.svg" },
+    { id = "download", x = 992 },
 }
--- 底部工具栏：按钮区间和图标
+-- 底部工具栏：按钮区间和图标（6 等分 1072 宽）
 local BOTTOM_BUTTONS = {
-    { id = "back", x0 = 0, x1 = 141, icon = "icon_toolbar_back" },
-    { id = "toc", x0 = 178, x1 = 393, icon = "icon_toolbar_catalog" },
-    { id = "note", x0 = 396, x1 = 611, icon = "icon_toolbar_note" },
-    { id = "progress", x0 = 614, x1 = 830, icon = "icon_toolbar_progress" },
-    { id = "font", x0 = 833, x1 = 1049, icon = "icon_toolbar_font" },
-    { id = "tts", x0 = 1049, x1 = 1264, icon = "icon_toolbar_tts" },
+    { id = "back", x0 = 0, x1 = 120, icon = "icon_toolbar_back" },
+    { id = "toc", x0 = 151, x1 = 333, icon = "icon_toolbar_catalog" },
+    { id = "note", x0 = 336, x1 = 518, icon = "icon_toolbar_note" },
+    { id = "progress", x0 = 521, x1 = 703, icon = "icon_toolbar_progress" },
+    { id = "font", x0 = 706, x1 = 888, icon = "icon_toolbar_font" },
+    { id = "tts", x0 = 888, x1 = 1072, icon = "icon_toolbar_tts" },
 }
 
--- 预览模式下版权信息页上“加入书架 随时阅读”按钮的位置（ref/official/23-bookdetail-p2.png 实测）
-local JOIN = { x = 54, y = 1090, w = 1156, h = 88 }
+-- 预览模式下版权信息页上"加入书架 随时阅读"按钮的位置（按 1072×1448 缩放）
+local JOIN = { x = 46, y = 940, w = 980, h = 88 }
 
 local engine_ready = false
 local function ensureEngine()
@@ -145,7 +146,7 @@ function ReaderView:buildOverlay()
     if not self.menu then
         if self.doc or self.status then
             table.insert(ops, { "image", 52, 46, Theme.res("reading_back.svg"), 38, 38 })
-            -- 设置里“阅读时显示时间”
+            -- 设置里"阅读时显示时间"
             if G_reader_settings:isTrue("weread_show_time") then
                 table.insert(ops, T(632, 54, os.date("%H:%M"), Theme.REGULAR, 22, Theme.HINT_GRAY, nil, "center"))
             end
@@ -164,8 +165,8 @@ function ReaderView:buildOverlay()
 end
 
 -- 购买面板（ref/official/50-paid-chapter.png，坐标整体 +60 贴近屏幕底部）：
--- “本书为付费会员卡可读”，黑色“会员卡 19元/月 / 你正在使用体验卡 · 付费后即可阅读”，
--- 灰框“购买本章 0.16书币”，“自动购买后续章节”
+-- "本书为付费会员卡可读"，黑色"会员卡 19元/月 / 你正在使用体验卡 · 付费后即可阅读"，
+-- 灰框"购买本章 0.16书币"，"自动购买后续章节"
 local BUY = { member_y = 1381, member_h = 94, chapter_y = 1505, chapter_h = 89, auto_y = 1617 }
 
 function ReaderView:buildBuyPanel(ops)
@@ -320,7 +321,7 @@ function ReaderView:buildFontPanel(ops)
     table.insert(ops, { "rect", 0, top, self.dimen.w, BottomBar.top() - top, Theme.WHITE })
     table.insert(ops, { "hline", 0, top, self.dimen.w, 2, Theme.LINE_GRAY })
     table.insert(ops, T(38, panelY(779), "字体设置", Theme.BOLD, 30))
-    -- 右上角“首行顶格 / 首行缩进”：148×53 的圆角描边按钮，右边是箭头图标（官方截图实测）
+    -- 右上角"首行顶格 / 首行缩进"：148×53 的圆角描边按钮，右边是箭头图标（官方截图实测）
     table.insert(ops, { "frame", 1078, panelY(767), 148, 53, 2, Theme.BLACK, 26 })
     table.insert(ops, T(1098, panelY(783), Settings.indentOn() and "首行缩进" or "首行顶格", Theme.BOLD, 23))
     table.insert(ops, { "image", 1200, panelY(781), Theme.res("icon_general_arrow.svg"), 15, 22 })
@@ -335,7 +336,7 @@ function ReaderView:buildFontPanel(ops)
         table.insert(ops, { "rect", 1187, y + 28, 18, 4, Theme.BLACK })
         table.insert(ops, { "rect", 1194, y + 19, 4, 18, Theme.BLACK })
         -- 滑轨（官方截图实测）：和两边的按钮一样高的 60px 全圆角粗条，灰底、已填充的部分黑色，
-        -- 填充区里每个档位位置有一条 1px 的浅灰刻度线；滑块是和轨道同高 60px 的白色圆（2px 黑圈），里面写数字或“行距 / 边距”
+        -- 填充区里每个档位位置有一条 1px 的浅灰刻度线；滑块是和轨道同高 60px 的白色圆（2px 黑圈），里面写数字或"行距 / 边距"
         local bx, bw = 113, 1038
         local knob = bx + 30 + math.floor((bw - 60) * (v - 1) / (s.levels - 1))
         table.insert(ops, { "rrect", bx, y, bw, 60, Blitbuffer.Color8(187), 30 })
@@ -380,7 +381,7 @@ function ReaderView:fontSelected()
 end
 
 -- 一个字体格（官方 reader_font_list_item + FontTypeAdapter）：灰底圆角，选中黑底；里面是预览图（用这个字体写的字体名），
--- 没有预览图的内置字体直接写字；下载中显示“下载中”和一层从左到右的进度
+-- 没有预览图的内置字体直接写字；下载中显示"下载中"和一层从左到右的进度
 function ReaderView:buildFontCell(ops, x, y, e, current)
     local W, H = FONT_GRID.w, FONT_GRID.h
     local selected = e.id == current.id
@@ -433,7 +434,7 @@ function ReaderView:onFontCellTap(e)
 end
 
 -- ---- 更多字体面板（官方 FontTypeSettingTable）----
--- 标题“字体”+“当前选择 · XX”，下面一排分类标签（全部 / 仓耳 / 方正 / 其他），再下面是该分类的所有字体，格子和字体面板一样
+-- 标题"字体"+"当前选择 · XX"，下面一排分类标签（全部 / 仓耳 / 方正 / 其他），再下面是该分类的所有字体，格子和字体面板一样
 local MORE = { h = 791, header_h = 130, tab_h = 60, tab_gap = 15, grid_gap = 38 }
 
 function ReaderView:moreFontGeom()
@@ -906,7 +907,7 @@ function ReaderView:onTap(pos)
             self.menu = "menu"
             self:redraw()
         elseif pos.x < self.dimen.w * 0.3 then
-            -- 设置里“点击左侧翻到下一页”打开时，左侧也是下一页（单手拿书时方便）
+            -- 设置里"点击左侧翻到下一页"打开时，左侧也是下一页（单手拿书时方便）
             self:turn(G_reader_settings:isTrue("weread_tap_left_next") and 1 or -1)
         else
             self:turn(1)
@@ -1039,7 +1040,7 @@ function ReaderView:onFontPanelTap(pos)
 end
 
 -- ---- 首行缩进面板（官方 ReaderIndentFirstLineSettingTable，尺寸 dp × 1.875）----
--- 底部栏上方一块白底：左右两个大按钮“首行顶格 / 首行缩进”（选中黑底白字），缩进按钮里还有“段间距”开关；
+-- 底部栏上方一块白底：左右两个大按钮"首行顶格 / 首行缩进"（选中黑底白字），缩进按钮里还有"段间距"开关；
 -- 底部栏只剩返回；点面板上方的空白也是返回（回到字体面板）
 local INDENT = { h = 326, pad = 38, bx = 38, bw = 585, gap = 19, bh = 251, r = 22 }
 local PARA_LABEL_PX = 26
@@ -1115,7 +1116,7 @@ function ReaderView:onIndentTap(pos)
         end
     elseif pos.x >= rx and pos.x < rx + INDENT.bw then
         if inside(pos, sw.x - 10, sw.y - 10, sw.w + 20, sw.h + 20) then
-            -- 开关只在“首行缩进”选中时可点
+            -- 开关只在"首行缩进"选中时可点
             if indent then
                 local on = not Settings.paraSpaceOn()
                 G_reader_settings:saveSetting("weread_para_space", on)
@@ -1154,15 +1155,15 @@ function ReaderView:openToc()
     toc:open()
 end
 
--- 顶部“书评和想法”气泡（官方 ReaderTopBookmarkView，坐标取自 ref/official/47-reader-reviews.xml）：
--- 左“书评 N 条”、右“热门划线 N 条”，下面“隐藏 / 显示书友想法”按钮；顶上小三角指着图标
+-- 顶部"书评和想法"气泡（官方 ReaderTopBookmarkView，坐标取自 ref/official/47-reader-reviews.xml）：
+-- 左"书评 N 条"、右"热门划线 N 条"，下面"隐藏 / 显示书友想法"按钮；顶上小三角指着图标
 local REVIEWS = {
     box = { 625, 161, 513, 326 }, arrow_x = 782, arrow_top = 148,
     left = { 625, 881 }, right = { 882, 1138 }, items_bottom = 357,
     button = { 655, 375, 453, 82 },
 }
 
--- 官方 ReaderTopBookMarkItem.render：超过 1 万显示“14.1 万条”（整数时不带 .0），否则原数
+-- 官方 ReaderTopBookMarkItem.render：超过 1 万显示"14.1 万条"（整数时不带 .0），否则原数
 local function countText(n)
     n = math.max(0, n or 0)
     if n > 10000 then
@@ -1297,8 +1298,8 @@ end
 -- ---- 关闭 ----
 
 -- ---- 预览模式（从书城点进来、还没加书架的书）----
--- 官方的书籍介绍就是预览阅读器：翻完封面信息页、简介页进入正文，不记阅读进度；正文第一章“版权信息”页尾有
--- “加入书架 随时阅读”按钮，加入后就是正常的书了
+-- 官方的书籍介绍就是预览阅读器：翻完封面信息页、简介页进入正文，不记阅读进度；正文第一章"版权信息"页尾有
+-- "加入书架 随时阅读"按钮，加入后就是正常的书了
 
 function ReaderView:inPreview()
     return self.preview and not self.added

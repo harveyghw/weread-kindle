@@ -1,5 +1,5 @@
--- 书架：和官方墨水屏版一样，顶部固定一个搜索框；下面是“书架”标题、导入 / 选择，五列封面网格，
--- 最后一行下面是“N本公开阅读 · M本私密阅读”。坐标取自 ref/official/10-shelf.png、11-shelf-p2.png。
+-- 书架：和官方墨水屏版一样，顶部固定一个搜索框；下面是"书架"标题、导入 / 选择，五列封面网格，
+-- 最后一行下面是"N本公开阅读 · M本私密阅读"。坐标取自 ref/official/10-shelf.png、11-shelf-p2.png。
 local InfoMessage = require("ui/widget/infomessage")
 local UIManager = require("ui/uimanager")
 local lfs = require("libs/libkoreader-lfs")
@@ -15,18 +15,18 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
--- 网格：五列，封面 208×300，列左边界（截图实测）
-local COLS = { 38, 283, 528, 774, 1018 }
-local COVER_W, COVER_H = 208, 300
-local ROW_PITCH = 391
+-- 网格：五列，封面 208×300，列左边界（按 1072×1448 缩放）
+local COLS = { 32, 240, 448, 656, 862 }
+local COVER_W, COVER_H = 176, 259
+local ROW_PITCH = 337
 -- 以下纵坐标都是内容坐标（内容区上沿为 0，官方内容区从屏幕 y=157 开始）
-local TITLE_INK = 47          -- “书架”
-local GRID_TOP = 127          -- 第一行封面顶部
-local NAME_INK = 324          -- 书名行（“已下载”图标）顶部，相对封面顶部；文字墨迹比图标高 2px
-local FOOTER_INK = 400        -- 页脚文字墨迹顶部，相对最后一行封面顶部
-local CONTENT_END = 475       -- 内容结束，相对最后一行封面顶部
+local TITLE_INK = 40          -- "书架"
+local GRID_TOP = 110          -- 第一行封面顶部
+local NAME_INK = 280          -- 书名行（"已下载"图标）顶部，相对封面顶部；文字墨迹比图标高 2px
+local FOOTER_INK = 345        -- 页脚文字墨迹顶部，相对最后一行封面顶部
+local CONTENT_END = 410       -- 内容结束，相对最后一行封面顶部
 
--- 选择模式（官方 ShelfToolBar 的 cancelMode）：标题行变成 左“全选”、中“已选择 N 本书籍”、右“取消”；
+-- 选择模式（官方 ShelfToolBar 的 cancelMode）：标题行变成 左"全选"、中"已选择 N 本书籍"、右"取消"；
 -- 每本书封面右下角有个勾选框（checkbox_big：24dp，离右、下各 4dp）；底部栏换成 下载 / 移出书架 / 私密阅读
 local CHECK = { size = 45, margin = 8 }
 local EDIT_BUTTONS = {
@@ -34,7 +34,7 @@ local EDIT_BUTTONS = {
     { id = "remove", icon = "icon_toolbar_bookshelf_remove.svg" },
     { id = "secret", icon = "icon_toolbar_private.svg" },
 }
-local TAB_W, PAGING_X = 165, 994
+local TAB_W, PAGING_X = 140, 842
 
 local ShelfView = PagedView:extend{
     tab = "shelf",
@@ -100,11 +100,11 @@ local function downloadState(book)
 end
 
 function ShelfView:buildHeader()
-    -- 搜索框：2px 黑边、两端半圆
+    -- 搜索框：2px 黑边、两端半圆（按 1072 宽缩放）
     return {
-        { "frame", 38, 56, 1188, 90, 2, Theme.BLACK, 45 },
-        { "image", 66, 79, Theme.res("icon_search.png"), 42, 42 },
-        T(122, 86, "搜索", Theme.BOLD, 29, Theme.HINT_GRAY),
+        { "frame", 32, 48, 1008, 76, 2, Theme.BLACK, 38 },
+        { "image", 56, 67, Theme.res("icon_search.png"), 36, 36 },
+        T(104, 73, "搜索", Theme.BOLD, 25, Theme.HINT_GRAY),
     }
 end
 
@@ -112,22 +112,22 @@ function ShelfView:buildContent()
     local ops
     if self.select_mode then
         ops = {
-            T(38, 50, self:allChecked() and "取消全选" or "全选", Theme.BOLD, 32),
-            T(632, 50, self:countText(), Theme.BOLD, 32, nil, 700, "center"),
-            T(1226, 50, "取消", Theme.BOLD, 32, nil, nil, "right"),
+            T(32, 42, self:allChecked() and "取消全选" or "全选", Theme.BOLD, 32),
+            T(536, 42, self:countText(), Theme.BOLD, 32, nil, 600, "center"),
+            T(1040, 42, "取消", Theme.BOLD, 32, nil, nil, "right"),
         }
     else
         ops = {
-            T(38, TITLE_INK, "书架", Theme.REGULAR, 45),
-            { "image", 973, 46, Theme.res("icon_import.png"), 40, 42 },
-            T(1017, 50, "导入", Theme.BOLD, 31),
-            { "image", 1120, 46, Theme.res("icon_select.png"), 40, 42 },
-            T(1164, 50, "选择", Theme.BOLD, 31),
+            T(32, TITLE_INK, "书架", Theme.REGULAR, 39),
+            { "image", 825, 39, Theme.res("icon_import.png"), 34, 36 },
+            T(862, 42, "导入", Theme.BOLD, 27),
+            { "image", 950, 39, Theme.res("icon_select.png"), 34, 36 },
+            T(987, 42, "选择", Theme.BOLD, 27),
         }
     end
     if self.message or not self.books then
-        table.insert(ops, T(632, 400, self.message or "正在加载书架…", Theme.BOLD, 30, nil, nil, "center"))
-        return { ops = ops, height = 600 }
+        table.insert(ops, T(536, 345, self.message or "正在加载书架…", Theme.BOLD, 30, nil, nil, "center"))
+        return { ops = ops, height = 520 }
     end
 
     self.cells = {}
@@ -165,25 +165,25 @@ function ShelfView:buildContent()
     end
     local last_top = GRID_TOP + math.max(rows - 1, 0) * ROW_PITCH
     local footer = string.format("%d本公开阅读 · %d本私密阅读", self.data.public_count, self.data.private_count)
-    table.insert(ops, T(632, last_top + FOOTER_INK, footer, Theme.REGULAR, 23, nil, nil, "center"))
+    table.insert(ops, T(536, last_top + FOOTER_INK, footer, Theme.REGULAR, 23, nil, nil, "center"))
     return { ops = ops, height = last_top + CONTENT_END, anchors = anchors }
 end
 
 function ShelfView:onTapHeader(pos)
-    if pos.y >= 56 and pos.y <= 146 and self.on_search then self.on_search() end
+    if pos.y >= 48 and pos.y <= 124 and self.on_search then self.on_search() end
 end
 
 function ShelfView:onTapContent(x, y)
     if y < GRID_TOP then
         if y <= 30 then return end
         if self.select_mode then
-            if x < 400 then
+            if x < 340 then
                 self:selectAll(not self:allChecked())
-            elseif x > 900 then
+            elseif x > 760 then
                 self:exitSelect()
             end
-        elseif x > 960 then
-            if x < 1110 then
+        elseif x > 810 then
+            if x < 940 then
                 UIManager:show(ImportGuideView:new{ on_close = function() self:refresh(true) end }, "full")
             else
                 self:enterSelect()
@@ -224,7 +224,7 @@ function ShelfView:allChecked()
     return total > 0 and n == total
 end
 
--- 官方 BookshelfTopBar.formatCheckCount：一本都没选时显示“选择书籍”
+-- 官方 BookshelfTopBar.formatCheckCount：一本都没选时显示"选择书籍"
 function ShelfView:countText()
     local n = #self:checkedBooks()
     return n == 0 and "选择书籍" or string.format("已选择 %d 本书籍", n)

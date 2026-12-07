@@ -1,8 +1,8 @@
 -- 新书介绍（官方墨水屏版的书籍详情）：不是单独的详情页，而是预览阅读器的前两页：
 --   第 1 页 封面信息页（BaseCoverPageView）：封面、书名、作者；下面是 推荐值分布图（RatingPivotChart）、
---           推荐 / 一般 / 不行 三个按钮（RatingButtonsView）、阅读 / 可读 / 字数 三栏（BookAndReadingInfoLayout）、“左滑开始阅读”
---   第 2 页 简介页（BookIntroPageView）：左上角“简介”，整页简介，“上滑显示工具栏”
--- 再往后翻就进入正文（第一章通常是“版权信息”，页尾有“加入书架 随时阅读”，见 ReaderView 的预览模式）。
+--           推荐 / 一般 / 不行 三个按钮（RatingButtonsView）、阅读 / 可读 / 字数 三栏（BookAndReadingInfoLayout）、"左滑开始阅读"
+--   第 2 页 简介页（BookIntroPageView）：左上角"简介"，整页简介，"上滑显示工具栏"
+-- 再往后翻就进入正文（第一章通常是"版权信息"，页尾有"加入书架 随时阅读"，见 ReaderView 的预览模式）。
 -- 尺寸全部取自反编译源码（dp × 1.875）和 ref/official/23-bookdetail.png 实测。
 local Device = require("device")
 local Geom = require("ui/geometry")
@@ -19,7 +19,7 @@ local Theme = require("weread/theme")
 
 local T = Canvas.text
 
-local W, H = 1264, 1680
+local W, H = Screen:getWidth(), Screen:getHeight()
 local MARGIN_X = 75             -- 封面页左右 40dp
 local TIP_GRAY = Blitbuffer.Color8(102)     -- 底部提示 alpha 0.6 的黑
 local TRACK_GRAY = Blitbuffer.Color8(187)
@@ -82,7 +82,7 @@ end
 
 -- ---- 小工具 ----
 
--- 官方 WRUIUtil.formatNumberToTenThousand：不到一万是整数，一万以上是“x.x”+“万”
+-- 官方 WRUIUtil.formatNumberToTenThousand：不到一万是整数，一万以上是"x.x"+"万"
 local function formatCount(n)
     n = tonumber(n) or 0
     if n >= 10000 then
@@ -145,14 +145,14 @@ end
 
 function BookPreviewView:coverPage(ops)
     local b = self.book
-    -- 底部提示 “左滑开始阅读”：官方距底边 40dp，内边距 8dp
+    -- 底部提示 "左滑开始阅读"：官方距底边 40dp，内边距 8dp
     local tip_ink_bottom = H - 75 - 15
     local tip_top = tip_ink_bottom - 26 - 15
     self:tip(ops, tip_ink_bottom - 26, "左滑开始阅读", "icon_arrow_left.svg")
     -- 阅读 / 可读 / 字数：三栏，标签在上、数字在下
     local info_bottom = tip_top - 60
     local info_top = info_bottom - 92
-    -- 接口里没有的数据显示“—”；字数没给时用书籍大小估（UTF-8 汉字 3 字节）
+    -- 接口里没有的数据显示"—"；字数没给时用书籍大小估（UTF-8 汉字 3 字节）
     local words = b.totalWords or (b.bookSize and math.floor(b.bookSize / 3))
     local cols = {
         { label = "阅读", value = b.readingCount and { formatCount(b.readingCount) }, unit = "人" },
@@ -185,7 +185,7 @@ function BookPreviewView:coverPage(ops)
             { lv[1] .. " ", Theme.BOLD, 24 }, { num, Theme.DIN_BOLD, 28, nil, dy = 2 }, { wan, Theme.BOLD, 24 },
         })
     end
-    -- 推荐值分布图：左边“微信读书推荐值 90.6%”、评语（神作）、“N人点评”；右边推荐 / 一般 / 不行三条进度
+    -- 推荐值分布图：左边"微信读书推荐值 90.6%"、评语（神作）、"N人点评"；右边推荐 / 一般 / 不行三条进度
     local chart_bottom = btn_top - 38
     local chart_top = chart_bottom - 150
     self:ratingChart(ops, chart_top)
@@ -223,7 +223,7 @@ function BookPreviewView:ratingChart(ops, top)
     local left_w = label_w
     if score > 0 then
         local num = string.format("%.1f", score / 10)
-        -- 分数在标签右边，基线对齐，“%”小一号
+        -- 分数在标签右边，基线对齐，"%"小一号
         local sx = MARGIN_X + label_w + 8
         local w = run(ops, sx, top + 1, { { num, Theme.DIN_MEDIUM, 34 }, { "%", Theme.DIN_MEDIUM, 26, nil, dy = 8 } })
         local title = d.title
@@ -273,8 +273,8 @@ function BookPreviewView:introPage(ops)
     local intro = self.book.intro
     if not intro or intro == "" then intro = "暂无简介" end
     -- 正文 41px、行距 73px（官方截图实测：每行 73.2px，第一行墨迹顶在 y=163）
-    table.insert(ops, (Canvas.textBox(55, 143, 1154, intro, Theme.REGULAR, 41, nil, 17, 73 / 41 - 1)))
-    self:tip(ops, 1606, "上滑显示工具栏", "icon_up_arrow.svg")
+    table.insert(ops, (Canvas.textBox(55, 143, W - 55 * 2, intro, Theme.REGULAR, 41, nil, 17, 73 / 41 - 1)))
+    self:tip(ops, H - 74, "上滑显示工具栏", "icon_up_arrow.svg")
 end
 
 -- ---- 绘制与翻页 ----
