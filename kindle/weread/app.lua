@@ -69,14 +69,11 @@ local function startDevInput()
     UIManager:scheduleIn(0.5, poll)
 end
 
--- 开发期：存在 dev.flag 时，App 运行期间不让 Kindle 自动休眠（休眠后 Wi-Fi 断开，电脑就连不上了）
+-- 运行期间始终禁止 Kindle 自动休眠（awesome 被停后锁屏无法显示原生屏保，不如禁止锁屏；
+-- 用户想锁屏时先退出 weread，框架恢复后锁屏走原生日历屏保）
 local function keepAwakeForDev()
-    local Config = require("weread/config")
-    local f = io.open(Config.appDir() .. "/dev.flag", "rb")
-    if not f then return end
-    f:close()
     os.execute("lipc-set-prop com.lab126.powerd preventScreenSaver 1")
-    logger.info("weread dev: screensaver disabled while running")
+    logger.info("weread: screensaver disabled while running")
 end
 
 -- 性能日志：事件处理和重绘超过 60ms 的记一行（grep "weread perf"）
